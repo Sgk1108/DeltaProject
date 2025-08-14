@@ -1,0 +1,88 @@
+<% layout("layouts/boilerplate") -%>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h3>Create a new listing</h3>
+            <form action="/listings"
+                method="POST" 
+                class="needs-validation" 
+                novalidate 
+                enctype="multipart/form-data" >  
+                 <!-- novalidate is keyword of bootstrap for custuom style Validation when there is validationError and need to include a class needs-validation  -->
+                <div class="mb-3">
+                    <lable for="title" class="form-label">Title</lable>
+                    <input name="listing[title]" placeholder="Enter title" type="text" class="form-control" required >                  
+                    <div class="valid-feedback">
+                       Looks good!
+                    </div>
+                    <div class="invalid-feedback">
+                      Please provide a valid Title .
+                    </div>
+                </div>
+                <!-- form-control is property of bootstrap which sets the size of input box on webpage -->
+
+                <div>
+                    <lable for="description" class="form-label">Discription</lable> 
+                    <textarea name="listing[description]" placeholder="Enter title" class="form-control"  ></textarea>  
+                    <div class="invalid-feedback">
+                      Please provide a valid description .
+                    </div>
+                    <div class="valid-feedback">
+                       Looks good!
+                    </div>
+                </div>   
+                
+                <div>
+                       <label for="image" class="form-label" >Upload Image </label>
+                       <input 
+                        name="listing[image]" 
+                        type="file" 
+                        class="form-control"
+                        required
+                        >
+                       <div class="valid-feedback">
+                        Looks good!
+                        </div>
+                </div>
+
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-labe" required>Price</label>
+                        <input name="listing[price]" placeholder="Enter price" type="number" class="form-control" required>
+                        <div class="invalid-feedback">
+                            Please provide a valid price.
+                        </div>
+                        <div class="valid-feedback">
+                       Looks good!
+                       </div>
+                    </div>
+                    
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label" type="text">Country</label>
+                        <input name="listing[country]" placeholder="Enter Country" type="text" class="form-control" > 
+                        <div class="invalid-feedback">
+                            Please provide a valid Country.
+                        </div>
+                        <div class="valid-feedback">
+                        Looks good!
+                        </div>
+                    </div> 
+                </div>
+                
+                <div>
+                    <label for="location" class="form-label" type="text" required>Location</label>
+                    <input name="listing[location]" placeholder="Enter Location" type="text" class="form-control" required>  
+                    <div class="invalid-feedback">
+                            Please provide a valid Location.
+                    </div>
+                    <div class="valid-feedback">
+                        Looks good!
+                    </div>
+                </div>   
+                <br>
+                <button class="btn btn-dark add-btn" style="margin-bottom: 1rem;">ADD</button>
+                <br>
+            </form>
+        </div>
+    </div>
+</body>

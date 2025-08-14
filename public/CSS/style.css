@@ -1,0 +1,155 @@
+/* applied for all pages ie. boilerplate */
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* applied for all pages ie. boilerplate */
+.container{
+    flex: 1;
+}
+
+/* navbar.ejs page */
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.a{
+    margin-left: 400px;
+}
+
+/* navbar.ejs page */
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+/* navbar.ejs page */
+.nav-link{
+    color: #222222 !important;
+}
+
+/* footer.ejs page */
+.f-info-links a{
+    text-decoration: none;
+    color: #222222 !important;
+}
+
+/* footer.ejs page */
+.f-info-links , .f-info-socials , .f-info-brand {
+    width: 100%;
+    display: flex;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+}
+
+/* footer.ejs page */
+.f-info-socials i{
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    margin-top: 15px;
+    
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+
+}
+
+.f-info{
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+    text-align: center;
+}
+
+/* cards */
+.listing-card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+/* index.ejs page */
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+/* index.ejs page */
+.card-body{
+    padding: 0px !important;
+}
+
+/* index.ejs page */
+.card-text p{
+    font-weight: 400;
+}
+
+/* index.ejs page */
+.listing-link{
+    text-decoration: none;
+}
+
+/* index.ejs page */
+.card-img-overlay{
+    opacity:0;
+}
+
+/* index.ejs page */
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+/* newpage, edit page */
+.add-btn , .edit-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+/* showPage */
+.rows{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* showPage */
+.rows button{
+    margin-left: 1rem;
+}
+
+/* showPage */
+.row .edit-btn{     
+    height: 40px !important;
+}
+/* showPage */
+.show-my-card{
+    height :250px !important; 
+    width: 400px !important;
+}
+
+/* map */
+#map 
+{
+    width: 100%;
+    height: 300px;    /* or whatever height you want */
+    position: relative; /* default; or just remove position */
+    margin-bottom: 2rem; /* to give some space above the footer */
+
+ }
+
+div .marker {
+background-size: cover;
+width: 50px;
+height: 50px;
+border-radius: 50%;
+cursor: pointer;
+}

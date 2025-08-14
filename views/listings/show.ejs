@@ -1,0 +1,138 @@
+<% layout("layouts/boilerplate") -%>
+ <script>
+  const maptoken = "<%= mapToken %>";
+  const coordinates = <%- JSON.stringify(listing.geometry && listing.geometry.coordinates ? listing.geometry.coordinates : []) %>;
+  const listingLocation = <%- JSON.stringify(listingLocation) %>;
+</script>
+  <div class="row mb-3 mb" >
+          <div class="col-8 offset-4 show-card">
+              <h3 class="mt-3"><%= listing.title %></h3>
+              <div class="card col-6 mb-0 listing-card">
+                  <img src="<%= listing.image.url %>" class="card-img-top show-my-card " alt="listing_image">
+                  <div class="card-body">
+                    <p class="text"><i>Owned by: <%= listing.owner.username%> </i></p>
+                    <p class="text"><%= listing.description %></p>
+                    <p class="text">
+                      &#8377;<%= (listing.price!= null) ? listing.price.toLocaleString("en-IN") : "N/A" %> /night
+                      <!-- rupees symbol in html is " &#8377; " -->
+                      <!-- toLocaleString("en-IN") : is function which gives comma as per Indian std rupees -->
+                    <i>&nbsp; &nbsp;  +18%GST</i>
+                    </p>
+                    <p class="text"><%= listing.location %></p>
+                    <p class="text"><%= listing.country %></p>
+                  </div>
+              </div>
+ 
+              <% if (currentUser && listing.owner._id.equals(currentUser._id) ) { %>
+                <div class="rows mt-0">
+                    <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn">Edit </a>
+                    <br><br>
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE"  >
+                        <button class="btn btn-dark">Delete</button>
+                    </form>
+                </div>
+              <% } %>   
+        </div>
+
+                                <!-- REVIEWS SECTION -->
+            <!-- ADD REVIEWS SECTION -->                   <!-- ADD REVIEWS SECTION-->
+        
+        <div class ="col-8 offset-3">
+          <hr>
+          <% if (currentUser) { %>
+              <h4>Leave a Review</h4>
+              <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+                <div class="mb-3 mb">
+                      <label for="rating" class="form-label">Rating</label>
+                      <fieldset class="starability-slot">
+                        
+                          <input type="radio" 
+                          id="no-rate" 
+                          class="input-no-rate" 
+                          name="review[rating]" 
+                          value="1" 
+                          checked 
+                          aria-label="No rating." 
+                          />
+                          <input type="radio"
+                            id="first-rate1" 
+                            name="review[rating]" 
+                            value="1"
+                            />
+                          <label for="first-rate1" title="Terrible">1 star</label>
+                          <input 
+                            type="radio" 
+                            id="first-rate2" 
+                            name="review[rating]"  
+                            value="2"
+                          />
+                          <label for="first-rate2" title="Not good">2 stars</label>
+                          <input 
+                            type="radio" 
+                            id="first-rate3" 
+                            name="review[rating]" 
+                            value="3" 
+                          />
+                          <label for="first-rate3" title="Average">3 stars</label>
+                          <input 
+                            type="radio" 
+                            id="first-rate4" 
+                            name="review[rating]" 
+                            value="4" 
+                          />
+                          <label for="first-rate4" title="Very good">4 stars</label>
+                          <input 
+                            type="radio" 
+                            id="first-rate5" 
+                            name="review[rating]" 
+                            value="5" 
+                          />
+                          <label for="first-rate5" title="Amazing">5 stars</label>
+                      </fieldset>
+                  </div>
+                  <div>
+                    <label for="comment">Coments</label>
+                    <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
+                    <div class="invalid-feedback">Please add some commets for review</div>
+                  </div>
+                  <button  class="btn btn-outline-dark mt-3 mt">Submit</button>
+             </form>   
+                <hr>
+                <br>    
+            <% } %>
+              <!--  D REVIEWS  -->                    <!-- D REVIEWS  -->
+              
+              <% if (listing.review.length > 0) { %>
+                     <div class="row">
+                         <p><b>Reviews</b></p>
+                        <%for(review of listing.review) { %>
+                            <div class="card mb-3 ms-3" style="width: 18rem;">
+                              <div class="card-body">
+                                  <h5 class="card-title"> @<%= review.author.username %> </h5>
+                                  <p class="starability-result card-text mb-2" data-rating="<%=review.rating%>"></p>
+                                  <p class="card-text"><%=review.comment %></p>
+                                  
+
+                                  <% if ( currentUser && currentUser._id.equals(review.author._id) ) { %>
+                                    <form action="/listings/<%= listing._id %>/reviews/<%=review._id %>?_method=DELETE" method="POST" class="mb-3">
+                                    <button class="btn btn-sm btn-dark">Delete</button>
+                                    </form>
+                                  <% } %>
+                                  
+                              </div>
+                            </div>
+                        <% } %>
+                  </div>
+                <% } %>
+                <div class="col-8  ">
+                  <h1>Where you will be</h1>
+                  <div id="map"></div>
+                  <i class='fa fa-compass marker' style='font-size:36px;color:rgb(0, 0, 0); '></i>
+                </div>
+         
+        </div>   
+        
+ </div>
+         
+<script src="/js/map.js"></script>
+
